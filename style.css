@@ -1,0 +1,152 @@
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #222;
+  --primary: #4CAF50;
+  --secondary: #f44336;
+}
+
+body.dark {
+  --bg: #121212;
+  --text: #f1f1f1;
+  --primary: #81c784;
+  --secondary: #e57373;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--primary);
+  color: #fff;
+  padding: 1rem;
+}
+
+#toggle-theme {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: white;
+}
+
+.task-input {
+  display: flex;
+  justify-content: center;
+  margin: 1rem;
+}
+
+.task-input input {
+  width: 60%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 5px 0 0 5px;
+}
+
+.task-input button {
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 1rem;
+}
+
+.filters button {
+  margin: 0 0.2rem;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  background: #eee;
+}
+
+.filters button.active {
+  background: var(--primary);
+  color: white;
+}
+
+#search {
+  padding: 0.4rem;
+  width: 40%;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem;
+  margin-bottom: 0.5rem;
+  background: #f9f9f9;
+  border-radius: 5px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: gray;
+}
+
+li button {
+  margin-left: 0.3rem;
+  border: none;
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+li .edit {
+  background: #ff9800;
+  color: white;
+}
+
+li .delete {
+  background: var(--secondary);
+  color: white;
+}
+
+li .complete-now {
+  background: var(--primary);
+  color: white;
+}
+
+li.enter {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+li.enter-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+@media (max-width: 600px) {
+  .task-input input {
+    width: 70%;
+  }
+  #search {
+    width: 50%;
+  }
+}
